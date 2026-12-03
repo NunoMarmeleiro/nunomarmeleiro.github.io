@@ -309,7 +309,7 @@ const CONTACT = {
 	github: "https://github.com/nunomarmeleiro",
 	linkedin: "https://www.linkedin.com/in/nunomarmeleiro",
 	email: "nunomarmeleiro2001@gmail.com",
-    phone: "+49 152 13926283",
+    phone: "+49 152 31926283",
 	subject: "Contacting Nuno Marmeleiro - Portfolio Visit",
 	body: "Hello Nuno,\n\n",
 };
