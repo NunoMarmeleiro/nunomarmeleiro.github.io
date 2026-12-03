@@ -63,6 +63,12 @@ const photos = [
 	),
 ];
 
+// Preload all carousel images
+photos.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+});
+
 const profilePhoto = document.getElementById("profile-photo");
 const prevButton = document.getElementById("prev");
 const nextButton = document.getElementById("next");
