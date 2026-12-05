@@ -344,6 +344,7 @@ nav .btn {
     object-fit: cover;
     display: block;
     border-radius: 14px;
+    image-orientation: from-image;
 }
 
 .photo-controls {
