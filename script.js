@@ -6,30 +6,33 @@ const root = document.documentElement;
 const themeBtn = document.getElementById("theme");
 const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-function applyTheme(t) {
-	root.dataset.theme = t;
+function applyTheme(theme) {
+	root.dataset.theme = theme;
 
-	themeBtn.textContent = t === "dark" ? "\u2600\uFE0E" : "\u263E";
+	themeBtn.textContent = theme === "dark" ? "\u2600\uFE0E" : "\u263E";
 
 	themeBtn.setAttribute(
 		"aria-label",
-		t === "dark" ? "Switch to light mode" : "Switch to dark mode",
+		t(theme === "dark" ? "aria.themeLight" : "aria.themeDark"),
 	);
 
-	metaTheme.content = t === "dark" ? "#0a192f" : "#ffffff";
+	metaTheme.content = theme === "dark" ? "#0a192f" : "#ffffff";
 }
 
 applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
 themeBtn.onclick = () => {
-	const t = root.dataset.theme === "dark" ? "light" : "dark";
+	const next = root.dataset.theme === "dark" ? "light" : "dark";
 
-	applyTheme(t);
+	applyTheme(next);
 
 	try {
-		localStorage.setItem("theme", t);
+		localStorage.setItem("theme", next);
 	} catch (e) {}
 };
+
+// The toggle's label is translated, so refresh it when the language changes.
+window.addEventListener("languagechange", () => applyTheme(root.dataset.theme));
 
 // ==========================================
 // Mobile menu
@@ -92,81 +95,82 @@ prevButton.onclick = () => {
 
 // ==========================================
 // Availability carousel
-// Edit the texts here
+// Edit the structure here; the wording for
+// each entry lives in i18n.js
 // ==========================================
 
 const PLACES = [
 	{
-		group: "Based here",
+		group: "availability.groups.here",
 		cards: [
 			{
-				city: "Hamburg",
-				answer: "Yes",
-				model: "On-site, hybrid or fully remote. Any setup works for me.",
-				office: "I'm based here, so the office is always within reach.",
+				city: "availability.cities.hamburg",
+				answer: "availability.answer.yes",
+				model: "availability.models.any",
+				office: "availability.offices.here",
 			},
 		],
 	},
 	{
-		group: "Elsewhere in Germany",
+		group: "availability.groups.germany",
 		cards: [
 			{
-				city: "Berlin",
-				answer: "Yes",
-				model: "Remote, with regular visits to the office.",
-				office: "I can be there once or twice a month.",
+				city: "availability.cities.berlin",
+				answer: "availability.answer.yes",
+				model: "availability.models.regional",
+				office: "availability.offices.regional",
 			},
 			{
-				city: "Frankfurt",
-				answer: "Yes",
-				model: "Remote, with regular visits to the office.",
-				office: "I can be there once or twice a month.",
+				city: "availability.cities.frankfurt",
+				answer: "availability.answer.yes",
+				model: "availability.models.regional",
+				office: "availability.offices.regional",
 			},
 			{
-				city: "Munich",
-				answer: "Yes",
-				model: "Remote, with regular visits to the office.",
-				office: "I can be there once or twice a month.",
+				city: "availability.cities.munich",
+				answer: "availability.answer.yes",
+				model: "availability.models.regional",
+				office: "availability.offices.regional",
 			},
 		],
 	},
 	{
-		group: "Elsewhere in Europe",
+		group: "availability.groups.europe",
 		cards: [
 			{
-				city: "Porto",
-				answer: "Yes",
-				model: "Fully remote, working from the EU.",
-				office: "I can visit the office a few times a year, roughly every three months.",
+				city: "availability.cities.porto",
+				answer: "availability.answer.yes",
+				model: "availability.models.eu",
+				office: "availability.offices.eu",
 			},
 			{
-				city: "Lisbon",
-				answer: "Yes",
-				model: "Fully remote, working from the EU.",
-				office: "I can visit the office a few times a year, roughly every three months.",
+				city: "availability.cities.lisbon",
+				answer: "availability.answer.yes",
+				model: "availability.models.eu",
+				office: "availability.offices.eu",
 			},
 			{
-				city: "Other European capitals and major cities",
-				answer: "Yes",
-				model: "Fully remote, working from the EU.",
-				office: "I can visit the office a few times a year, roughly every three months.",
+				city: "availability.cities.otherEurope",
+				answer: "availability.answer.yes",
+				model: "availability.models.eu",
+				office: "availability.offices.eu",
 			},
 		],
 	},
 	{
-		group: "Around the world",
+		group: "availability.groups.world",
 		cards: [
 			{
-				city: "United States",
-				answer: "Yes",
-				model: "Fully remote, working from the EU.",
-				office: "No regular office visits. A team event or meeting about once a year is possible.",
+				city: "availability.cities.usa",
+				answer: "availability.answer.yes",
+				model: "availability.models.worldwide",
+				office: "availability.offices.worldwide",
 			},
 			{
-				city: "Australia",
-				answer: "Yes",
-				model: "Fully remote, working from the EU.",
-				office: "No regular office visits. A team event or meeting about once a year is possible.",
+				city: "availability.cities.australia",
+				answer: "availability.answer.yes",
+				model: "availability.models.worldwide",
+				office: "availability.offices.worldwide",
 			},
 		],
 	},
@@ -175,15 +179,12 @@ const PLACES = [
 const placesEl = document.getElementById("places");
 
 const allPlaces = PLACES.flatMap((group) =>
-	group.cards.map((card) => ({
-		...card,
-		group: group.group,
-	})),
+	group.cards.map((card) => ({ ...card, group: group.group })),
 );
 
 let currentIndex = 0;
 
-// Build carousel
+// Build carousel shell once; the cards inside are re-rendered per language.
 const carousel = document.createElement("div");
 carousel.className = "availability-carousel";
 
@@ -193,13 +194,13 @@ carousel.innerHTML = `
     </div>
 
     <div class="carousel-controls">
-        <button class="carousel-arrow prev" aria-label="Previous location">
+        <button class="carousel-arrow prev" data-i18n-aria-label="aria.prevLocation" aria-label="Previous location">
             &larr;
         </button>
 
         <span class="carousel-counter" aria-live="polite"></span>
 
-        <button class="carousel-arrow next" aria-label="Next location">
+        <button class="carousel-arrow next" data-i18n-aria-label="aria.nextLocation" aria-label="Next location">
             &rarr;
         </button>
     </div>
@@ -207,54 +208,66 @@ carousel.innerHTML = `
 
 placesEl.appendChild(carousel);
 
+// The shell is built after i18n.js has already run its first pass, so its own
+// labels need translating here. Later language changes are covered by
+// applyLanguage, which walks the whole document.
+translateEl(carousel);
+
 const track = carousel.querySelector(".carousel-track");
 const viewport = carousel.querySelector(".carousel-viewport");
 const counter = carousel.querySelector(".carousel-counter");
 
-// Create location cards
-allPlaces.forEach((place) => {
-	const card = document.createElement("article");
-	card.className = "availability-card";
+function renderCards() {
+	track.replaceChildren();
 
-	const group = document.createElement("span");
-	group.className = "availability-group";
-	group.textContent = place.group;
+	allPlaces.forEach((place) => {
+		const card = document.createElement("article");
+		card.className = "availability-card";
 
-	const city = document.createElement("h3");
-	city.textContent = place.city;
+		const group = document.createElement("span");
+		group.className = "availability-group";
+		group.textContent = t(place.group);
 
-	const answer = document.createElement("div");
-	answer.className = "availability-answer";
-	answer.textContent = place.answer;
+		const city = document.createElement("h3");
+		city.textContent = t(place.city);
 
-	const model = document.createElement("div");
-	model.className = "availability-detail";
+		const answer = document.createElement("div");
+		answer.className = "availability-answer";
+		answer.textContent = t(place.answer);
 
-	const modelTitle = document.createElement("strong");
-	modelTitle.textContent = "Working arrangement";
+		const model = document.createElement("div");
+		model.className = "availability-detail";
 
-	const modelText = document.createElement("p");
-	modelText.textContent = place.model;
+		const modelTitle = document.createElement("strong");
+		modelTitle.textContent = t("availability.workingArrangement");
 
-	const office = document.createElement("div");
-	office.className = "availability-detail";
+		const modelText = document.createElement("p");
+		modelText.textContent = t(place.model);
 
-	const officeTitle = document.createElement("strong");
-	officeTitle.textContent = "Office visits";
+		const office = document.createElement("div");
+		office.className = "availability-detail";
 
-	const officeText = document.createElement("p");
-	officeText.textContent = place.office;
+		const officeTitle = document.createElement("strong");
+		officeTitle.textContent = t("availability.officeVisits");
 
-	model.append(modelTitle, modelText);
-	office.append(officeTitle, officeText);
+		const officeText = document.createElement("p");
+		officeText.textContent = t(place.office);
 
-	card.append(group, city, answer, model, office);
-	track.appendChild(card);
-});
+		model.append(modelTitle, modelText);
+		office.append(officeTitle, officeText);
 
-const cards = Array.from(track.children);
+		card.append(group, city, answer, model, office);
+		track.appendChild(card);
+	});
+}
+
+let cards = [];
 
 function updateCarousel() {
+	if (!cards.length) return;
+
+	currentIndex = Math.min(currentIndex, cards.length - 1);
+
 	cards.forEach((card, index) => {
 		card.classList.toggle("active", index === currentIndex);
 
@@ -275,6 +288,14 @@ function updateCarousel() {
 	counter.textContent = `${currentIndex + 1} / ${cards.length}`;
 }
 
+function rebuildCarousel() {
+	renderCards();
+
+	cards = Array.from(track.children);
+
+	updateCarousel();
+}
+
 carousel.querySelector(".prev").onclick = () => {
 	currentIndex = (currentIndex - 1 + cards.length) % cards.length;
 	updateCarousel();
@@ -287,7 +308,9 @@ carousel.querySelector(".next").onclick = () => {
 
 window.addEventListener("resize", updateCarousel);
 
-updateCarousel();
+window.addEventListener("languagechange", rebuildCarousel);
+
+rebuildCarousel();
 
 // ==========================================
 // Scroll reveal

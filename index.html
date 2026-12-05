@@ -6,6 +6,7 @@
 		<title>Nuno Marmeleiro - Software Engineer</title>
 		<meta
 			name="description"
+			data-i18n-content="meta.description"
 			content="Software engineer who builds high-quality products with a focus on architecture, design patterns and ownership."
 		/>
 		<meta name="theme-color" content="#ffffff" />
@@ -16,25 +17,59 @@
 			rel="stylesheet"
 		/>
 		<link rel="stylesheet" href="styles.css" />
+		<script src="i18n.js" defer></script>
 	</head>
 	<body>
 		<header>
 			<div class="wrap">
-				<a class="logo" href="#top" aria-label="Back to top">NM</a>
+				<a
+					class="logo"
+					href="#top"
+					data-i18n-aria-label="aria.backToTop"
+					aria-label="Back to top"
+					>NM</a
+				>
 				<nav id="nav">
-					<a href="#approach">How I work</a>
-					<a href="#path">My path</a>
-					<a href="#projects">Projects</a>
-					<a href="#availability">Availability</a>
-					<a href="#contact">Contact</a>
+					<a href="#approach" data-i18n="nav.approach">How I work</a>
+					<a href="#path" data-i18n="nav.path">My path</a>
+					<a href="#projects" data-i18n="nav.projects">Projects</a>
+					<a href="#availability" data-i18n="nav.availability"
+						>Availability</a
+					>
+					<a href="#contact" data-i18n="nav.contact">Contact</a>
 					<a
 						class="btn"
 						href="/artifacts/resume/Nuno_Marmeleiro_SoftwareEngineer_2026.pdf"
 						download
+						data-i18n="nav.cv"
 						>Download CV</a
 					>
 				</nav>
 				<div class="tools">
+					<div
+						class="lang"
+						role="group"
+						data-i18n-aria-label="aria.language"
+						aria-label="Language"
+					>
+						<button
+							class="lang-btn"
+							type="button"
+							data-lang="en"
+							aria-pressed="true"
+						>
+							EN
+						</button>
+						<span class="lang-sep" aria-hidden="true">/</span>
+						<button
+							class="lang-btn"
+							type="button"
+							data-lang="de"
+							aria-pressed="false"
+						>
+							DE
+						</button>
+					</div>
 					<button
 						class="theme"
 						id="theme"
@@ -46,6 +81,7 @@
 						id="burger"
 						type="button"
 						aria-label="Menu"
+						data-i18n-aria-label="aria.menu"
 						aria-expanded="false"
 						aria-controls="nav"
 					>
@@ -60,11 +96,19 @@
 				<div class="wrap">
 					<div>
 						<h1 class="reveal">Nuno Marmeleiro</h1>
-						<h2 class="reveal" style="--d: 0.1s">
+						<h2
+							class="reveal"
+							style="--d: 0.1s"
+							data-i18n="hero.tagline"
+						>
 							I build software people can rely on, from the first
 							design decision to production.
 						</h2>
-						<p class="reveal" style="--d: 0.2s">
+						<p
+							class="reveal"
+							style="--d: 0.2s"
+							data-i18n="hero.intro"
+						>
 							I'm a software engineer with a master's degree and
 							more than three years of experience building ERP
 							features. I care about the end product: clear
@@ -72,13 +116,17 @@
 							decisions I can explain.
 						</p>
 						<div class="cta reveal" style="--d: 0.3s">
-							<a class="btn solid" href="#contact"
+							<a
+								class="btn solid"
+								href="#contact"
+								data-i18n="hero.cta"
 								>Get in touch</a
 							>
 							<a
 								class="btn"
 								href="/artifacts/resume/Nuno_Marmeleiro_SoftwareEngineer_2026.pdf"
 								download
+								data-i18n="nav.cv"
 								>Download CV</a
 							>
 						</div>
@@ -89,6 +137,7 @@
 								id="profile-photo"
 								src="/artifacts/profile_pictures/profile.jpeg"
 								alt="Portrait of Nuno Marmeleiro"
+								data-i18n-alt="hero.photoAlt"
 							/>
 						</div>
 
@@ -97,6 +146,7 @@
 								id="prev"
 								class="photo-arrow"
 								aria-label="Previous photo"
+								data-i18n-aria-label="aria.prevPhoto"
 							>
 								&larr;
 							</button>
@@ -105,6 +155,7 @@
 								id="next"
 								class="photo-arrow"
 								aria-label="Next photo"
+								data-i18n-aria-label="aria.nextPhoto"
 							>
 								&rarr;
 							</button>
@@ -115,39 +166,47 @@
 
 			<section id="approach">
 				<div class="wrap">
-					<h2 class="reveal">How I work</h2>
-					<p class="muted reveal">
+					<h2 class="reveal" data-i18n="approach.title">
+						How I work
+					</h2>
+					<p class="muted reveal" data-i18n="approach.intro">
 						My CV lists where I've worked. This is how I approach
 						the work itself.
 					</p>
 					<div class="principles">
 						<div class="reveal">
-							<h3>Architecture first</h3>
-							<p>
+							<h3 data-i18n="approach.p1.title">
+								Architecture first
+							</h3>
+							<p data-i18n="approach.p1.text">
 								I start with the problem and its constraints,
 								then choose structures that keep the system easy
 								to change. Code is the last step, not the first.
 							</p>
 						</div>
 						<div class="reveal">
-							<h3>Patterns with a reason</h3>
-							<p>
+							<h3 data-i18n="approach.p2.title">
+								Patterns with a reason
+							</h3>
+							<p data-i18n="approach.p2.text">
 								A design pattern is a tool for a specific
 								problem. I name the trade-off behind every
 								choice, so the team can revisit it later.
 							</p>
 						</div>
 						<div class="reveal">
-							<h3>Ownership end to end</h3>
-							<p>
+							<h3 data-i18n="approach.p3.title">
+								Ownership end to end
+							</h3>
+							<p data-i18n="approach.p3.text">
 								Requirements, implementation, release, support.
 								I take responsibility for the outcome, not just
 								my part of it.
 							</p>
 						</div>
 						<div class="reveal">
-							<h3>Fast to adapt</h3>
-							<p>
+							<h3 data-i18n="approach.p4.title">Fast to adapt</h3>
+							<p data-i18n="approach.p4.text">
 								I focus on principles that carry over between
 								languages and frameworks, so a new tech stack is
 								quick for me to pick up.
@@ -159,41 +218,47 @@
 
 			<section id="path">
 				<div class="wrap">
-					<h2 class="reveal">My path</h2>
-					<p class="muted reveal">
+					<h2 class="reveal" data-i18n="path.title">My path</h2>
+					<p class="muted reveal" data-i18n="path.intro">
 						A few milestones that shaped my journey, both
 						professionally and personally. For more details, take a
 						look at my CV.
 					</p>
 
 					<p class="legend reveal">
-						<span>Study and work</span>
-						<span class="life">Outside work</span>
+						<span data-i18n="path.legend.work">Study and work</span>
+						<span class="life" data-i18n="path.legend.life"
+							>Outside work</span
+						>
 					</p>
 
 					<div class="snake">
 						<div class="row a">
 							<div class="stop reveal" style="--d: 0s">
-								<time>2019</time>
-								<h3>Finished high school</h3>
-								<p>
+								<time data-i18n="path.s1.time">2019</time>
+								<h3 data-i18n="path.s1.title">
+									Finished high school
+								</h3>
+								<p data-i18n="path.s1.p1">
 									Escola Secundária de Rio Tinto, Porto.
 									Science and Technology track.
 								</p>
-								<p>
+								<p data-i18n="path.s1.p2">
 									I had always been drawn to engineering and
 									knew I wanted to pursue it further.
 								</p>
 							</div>
 
 							<div class="stop reveal" style="--d: 0.1s">
-								<time>2019</time>
-								<h3>Started my bachelor's degree</h3>
-								<p>
+								<time data-i18n="path.s2.time">2019</time>
+								<h3 data-i18n="path.s2.title">
+									Started my bachelor's degree
+								</h3>
+								<p data-i18n="path.s2.p1">
 									Informatics Engineering at Instituto
 									Superior de Engenharia do Porto (ISEP).
 								</p>
-								<p>
+								<p data-i18n="path.s2.p2">
 									My first real introduction to software
 									engineering, from programming fundamentals
 									to building complete applications.
@@ -201,10 +266,14 @@
 							</div>
 
 							<div class="stop life reveal" style="--d: 0.2s">
-								<time>2006 – 2020</time>
-								<h3>Football</h3>
-								<p>Local football club · Goalkeeper</p>
-								<p>
+								<time data-i18n="path.s3.time"
+									>2006 – 2020</time
+								>
+								<h3 data-i18n="path.s3.title">Football</h3>
+								<p data-i18n="path.s3.p1">
+									Local football club · Goalkeeper
+								</p>
+								<p data-i18n="path.s3.p2">
 									Years of team sport taught me the importance
 									of collaboration, discipline, resilience and
 									dealing with pressure.
@@ -214,26 +283,32 @@
 
 						<div class="row b">
 							<div class="stop reveal" style="--d: 0s">
-								<time>2022</time>
-								<h3>Completed my bachelor's degree</h3>
-								<p>
+								<time data-i18n="path.s4.time">2022</time>
+								<h3 data-i18n="path.s4.title">
+									Completed my bachelor's degree
+								</h3>
+								<p data-i18n="path.s4.p1">
 									Developed a market research and analysis
 									project for an ERP system used by marketers
 									and consultants.
 								</p>
-								<p>Final grade: 17/20.</p>
+								<p data-i18n="path.s4.p2">
+									Final grade: 17/20.
+								</p>
 							</div>
 
 							<div class="stop reveal" style="--d: 0.1s">
-								<time>2022</time>
-								<h3>Started my professional career</h3>
-								<p>
+								<time data-i18n="path.s5.time">2022</time>
+								<h3 data-i18n="path.s5.title">
+									Started my professional career
+								</h3>
+								<p data-i18n="path.s5.p1">
 									Joined Sistrade as a Software Engineer,
 									contributing to an ERP platform used by
 									clients across different industries and
 									countries.
 								</p>
-								<p>
+								<p data-i18n="path.s5.p2">
 									Over three years of developing new features,
 									maintaining existing systems and working
 									directly with international clients.
@@ -241,10 +316,14 @@
 							</div>
 
 							<div class="stop life reveal" style="--d: 0.2s">
-								<time>2022 – 2024</time>
-								<h3>Volunteering</h3>
-								<p>CASA – Centro de Apoio ao Sem-Abrigo.</p>
-								<p>
+								<time data-i18n="path.s6.time"
+									>2022 – 2024</time
+								>
+								<h3 data-i18n="path.s6.title">Volunteering</h3>
+								<p data-i18n="path.s6.p1">
+									CASA – Centro de Apoio ao Sem-Abrigo.
+								</p>
+								<p data-i18n="path.s6.p2">
 									Volunteered with a non-profit organisation
 									supporting people experiencing homelessness
 									in Porto, helping with food distribution and
@@ -255,16 +334,23 @@
 
 						<div class="row c">
 							<div class="stop reveal" style="--d: 0s">
-								<time>January 2026</time>
-								<h3>Completed my master's degree</h3>
-								<p>
+								<time data-i18n="path.s7.time"
+									>January 2026</time
+								>
+								<h3 data-i18n="path.s7.title">
+									Completed my master's degree
+								</h3>
+								<p data-i18n="path.s7.p1">
 									Finished my Master's in Software Engineering
 									while working full-time. My thesis explored
 									software architecture, comparing different
 									approaches in terms of maintainability,
 									performance and energy efficiency.
 								</p>
-								<p>Final grade: 19/20.</p>
+								<p data-i18n="path.s7.p2">
+									Final grade: 19/20.
+								</p>
+								<!-- Thesis title stays in its original language. -->
 								<a
 									href="http://hdl.handle.net/10400.22/32197"
 									target="_blank"
@@ -277,14 +363,16 @@
 							</div>
 
 							<div class="stop reveal" style="--d: 0.1s">
-								<time>Now</time>
-								<h3>Looking for my next challenge</h3>
-								<p>
+								<time data-i18n="path.s8.time">Now</time>
+								<h3 data-i18n="path.s8.title">
+									Looking for my next challenge
+								</h3>
+								<p data-i18n="path.s8.p1">
 									Relocating to Hamburg, Germany, and looking
 									for my next opportunity in Software
 									Engineering.
 								</p>
-								<p>
+								<p data-i18n="path.s8.p2">
 									Currently improving my German and exploring
 									new technologies, projects and
 									opportunities.
@@ -296,60 +384,76 @@
 			</section>
 			<section id="projects">
 				<div class="wrap">
-					<h2 class="reveal">Projects</h2>
-					<p class="muted reveal">
+					<h2 class="reveal" data-i18n="projects.title">Projects</h2>
+					<p class="muted reveal" data-i18n="projects.intro">
 						Here you can find my personal projects.
 					</p>
 
 					<article class="case reveal">
 						<h3>StartingPoint</h3>
+						<!-- Tech stack is language-neutral. -->
 						<p class="stack">
 							React, TypeScript, Vite, C#/.NET, PostgreSQL, OAuth
 							2.0, GitHub Actions, REST APIs, xUnit, Vitest, Jira
 						</p>
 						<p>
-							<b>Problem.</b>
-							Planning trips often involves gathering information
-							from multiple sources, comparing destinations,
-							organising points of interest and manually putting
-							everything together into an itinerary. I wanted to
-							build a single application that simplifies this
-							process, bringing trip information and planning
-							tools together in one place. The long-term goal is
-							to explore AI-assisted planning, including
-							personalised recommendations and automated itinerary
-							generation.
+							<b data-i18n="projects.startingpoint.problemLabel"
+								>Problem.</b
+							>
+							<span data-i18n="projects.startingpoint.problem"
+								>Planning trips often involves gathering
+								information from multiple sources, comparing
+								destinations, organising points of interest and
+								manually putting everything together into an
+								itinerary. I wanted to build a single application
+								that simplifies this process, bringing trip
+								information and planning tools together in one
+								place. The long-term goal is to explore
+								AI-assisted planning, including personalised
+								recommendations and automated itinerary
+								generation.</span
+							>
 						</p>
 						<p>
-							<b>Decisions.</b>
-							I chose a modular monolithic architecture instead of
-							starting with microservices. It provides clear
-							separation of responsibilities and room for future
-							growth without introducing unnecessary
-							infrastructure and operational complexity. I
-							selected React and TypeScript for the frontend and
-							C#/.NET for the backend, building a REST API backed
-							by PostgreSQL. I also implemented OAuth 2.0-based
-							authentication and GitHub Actions to support
-							automated CI/CD workflows and in the future
-							implementing docker for containerisation.
+							<b data-i18n="projects.startingpoint.decisionsLabel"
+								>Decisions.</b
+							>
+							<span data-i18n="projects.startingpoint.decisions"
+								>I chose a modular monolithic architecture
+								instead of starting with microservices. It
+								provides clear separation of responsibilities and
+								room for future growth without introducing
+								unnecessary infrastructure and operational
+								complexity. I selected React and TypeScript for
+								the frontend and C#/.NET for the backend,
+								building a REST API backed by PostgreSQL. I also
+								implemented OAuth 2.0-based authentication and
+								GitHub Actions to support automated CI/CD
+								workflows and in the future implementing docker
+								for containerisation.</span
+							>
 						</p>
 						<p>
-							<b>Result.</b>
-							Developed a full-stack application from the ground
-							up, covering frontend and backend architecture,
-							database integration, authentication and development
-							workflows. The project allows me to apply software
-							engineering principles outside an enterprise
-							environment while exploring technologies and
-							architectural decisions beyond my professional
-							experience.
+							<b data-i18n="projects.startingpoint.resultLabel"
+								>Result.</b
+							>
+							<span data-i18n="projects.startingpoint.result"
+								>Developed a full-stack application from the
+								ground up, covering frontend and backend
+								architecture, database integration,
+								authentication and development workflows. The
+								project allows me to apply software engineering
+								principles outside an enterprise environment
+								while exploring technologies and architectural
+								decisions beyond my professional
+								experience.</span
+							>
 						</p>
 						<a
 							href="https://github.com/nunomarmeleiro/startingpoint"
 							target="_blank"
 							rel="noopener"
-							>View on GitHub</a
+							data-i18n="projects.github">View on GitHub</a
 						>
 					</article>
 				</div>
@@ -357,8 +461,10 @@
 
 			<section id="availability">
 				<div class="wrap">
-					<h2 class="reveal">Where I can work</h2>
-					<p class="muted reveal">
+					<h2 class="reveal" data-i18n="availability.title">
+						Where I can work
+					</h2>
+					<p class="muted reveal" data-i18n="availability.intro">
 						Click a card to find out if I'm available for a role
 						there, and how it would work.
 					</p>
@@ -368,30 +474,49 @@
 
 			<section id="contact" class="contact">
 				<div class="wrap">
-					<h2 class="reveal">Let's build something good together</h2>
-					<p class="muted reveal" style="--d: 0.1s">
+					<h2 class="reveal" data-i18n="contact.title">
+						Let's build something good together
+					</h2>
+					<p
+						class="muted reveal"
+						style="--d: 0.1s"
+						data-i18n="contact.intro"
+					>
 						I'm looking for a software engineering role, ideally in
 						Hamburg. Send me a short email and I'll reply as soon as
 						I can.
 					</p>
 					<div class="cta reveal" style="--d: 0.2s">
-						<a class="btn solid" id="mailLink" href="#">Email me</a>
+						<a
+							class="btn solid"
+							id="mailLink"
+							href="#"
+							data-i18n="contact.emailMe"
+							>Email me</a
+						>
 						<a
 							class="btn"
 							href="/artifacts/resume/Nuno_Marmeleiro_SoftwareEngineer_2026.pdf"
 							download
+							data-i18n="nav.cv"
 							>Download CV</a
 						>
 					</div>
 					<p class="mail-note muted reveal" style="--d: 0.25s">
-						or write to <a id="mailText" href="#"></a>
+						<span data-i18n="contact.orWrite">or write to</span>
+						<a id="mailText" href="#"></a>
 					</p>
 					<p class="mail-note muted reveal" style="--d: 0.3s">
-						or send me a message (also on WhatsApp) at
+						<span data-i18n="contact.orMessage">
+							or send me a message (also on WhatsApp) at</span
+						>
 						<a id="phoneText" href=""></a>
 					</p>
 					<div class="socials reveal" style="--d: 0.3s">
-						<span class="socials-label">Socials</span>
+						<span
+							class="socials-label"
+							data-i18n="contact.socials">Socials</span
+						>
 						<a
 							class="social"
 							data-social="github"
