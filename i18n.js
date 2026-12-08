@@ -127,6 +127,8 @@ const TRANSLATIONS = {
 
 		"availability.title": "Where I can work",
 		"availability.intro":
+			"I'm looking for a software engineering role, ideally in Hamburg, Germany. I am open to remote work too. I'm available starting in May 2027.",
+		"availability.intro2":
 			"Click a card to find out if I'm available for a role there, and how it would work.",
 		"availability.workingArrangement": "Working arrangement",
 		"availability.officeVisits": "Office visits",
@@ -293,6 +295,8 @@ const TRANSLATIONS = {
 
 		"availability.title": "Wo ich arbeiten kann",
 		"availability.intro":
+			"Ich bin auf der Suche nach einer Stelle als Softwareentwickler, idealerweise in Hamburg. Ich bin auch offen für Remote-Arbeit. Ich bin ab Mai 2027 verfügbar.",
+		"availability.intro2":
 			"Klicken Sie auf eine Karte, um zu sehen, ob ich für eine Rolle dort verfügbar bin und wie die Zusammenarbeit aussehen würde.",
 		"availability.workingArrangement": "Arbeitsmodell",
 		"availability.officeVisits": "Bürobesuche",
@@ -426,7 +430,8 @@ const TRANSLATIONS = {
 		"projects.startingpoint.result": "Desenvolvi uma aplicação full-stack desde o início, cobrindo arquitetura frontend e backend, integração de base de dados, autenticação e workflows de desenvolvimento.",
 		"projects.github": "Ver no GitHub",
 		"availability.title": "Onde posso trabalhar",
-		"availability.intro": "Clique num cartão para saber se estou disponível para uma função aí e como funcionaria.",
+		"availability.intro": "Estou à procura de uma posição como engenheiro de software, idealmente em Hamburgo, Alemanha. Também estou aberto a trabalho remoto. Estou disponível a partir de Maio de 2027.",
+		"availability.intro2": "Clique num cartão para saber se estou disponível para uma posição no local indicado e como funcionaria.",
 		"availability.workingArrangement": "Modelo de trabalho",
 		"availability.officeVisits": "Visitas ao escritório",
 		"availability.groups.here": "Baseado aqui",
