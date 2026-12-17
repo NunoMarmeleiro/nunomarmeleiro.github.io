@@ -288,18 +288,38 @@ nav .btn {
 
 /* projects */
 .case {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: 32px;
 	padding: 8px 0 8px 28px;
 	border-left: 3px solid;
 	border-image: linear-gradient(var(--accent), var(--accent2)) 1;
-	margin-bottom: 56px;
+	margin: 48px 0 0;
 }
-.case:last-child {
-	margin-bottom: 0;
+.case h3 {
+	margin-bottom: 0.4em;
+}
+.case .status {
+	margin-bottom: 0.4em;
+	color: var(--strong);
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.45;
 }
 .case .stack {
+	margin-bottom: 0.7em;
 	color: var(--muted);
 	font-size: 0.92rem;
-	margin-bottom: 1em;
+	line-height: 1.45;
+}
+.case .idea {
+	color: var(--strong);
+	font-size: 1.15rem;
+	line-height: 1.55;
+}
+.case-story p:last-child {
+	margin-bottom: 0;
+	color: var(--muted);
 }
 .case b {
 	color: var(--strong);
@@ -311,6 +331,13 @@ nav .btn {
 }
 .case a:hover {
 	border-color: var(--accent);
+}
+@media (max-width: 760px) {
+	.case {
+		grid-template-columns: 1fr;
+		gap: 16px;
+		padding-left: 20px;
+	}
 }
 
 /* Profile photo carousel */
