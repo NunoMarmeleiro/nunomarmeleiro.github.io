@@ -113,16 +113,27 @@ const TRANSLATIONS = {
 			"Currently improving my German and exploring new technologies, projects and opportunities.",
 
 		"projects.title": "Projects",
-		"projects.intro": "Here you can find my personal projects.",
-		"projects.startingpoint.problemLabel": "Problem.",
-		"projects.startingpoint.problem":
-			"Planning trips often involves gathering information from multiple sources, comparing destinations, organising points of interest and manually putting everything together into an itinerary. I wanted to build a single application that simplifies this process, bringing trip information and planning tools together in one place. The long-term goal is to explore AI-assisted planning, including personalised recommendations and automated itinerary generation.",
-		"projects.startingpoint.decisionsLabel": "Decisions.",
-		"projects.startingpoint.decisions":
-			"I chose a modular monolithic architecture instead of starting with microservices. It provides clear separation of responsibilities and room for future growth without introducing unnecessary infrastructure and operational complexity. I selected React and TypeScript for the frontend and C#/.NET for the backend, building a REST API backed by PostgreSQL. I also implemented OAuth 2.0-based authentication and GitHub Actions to support automated CI/CD workflows and in the future implementing docker for containerisation.",
-		"projects.startingpoint.resultLabel": "Result.",
-		"projects.startingpoint.result":
-			"Developed a full-stack application from the ground up, covering frontend and backend architecture, database integration, authentication and development workflows. The project allows me to apply software engineering principles outside an enterprise environment while exploring technologies and architectural decisions beyond my professional experience.",
+		"projects.intro":
+			"The technical details are in my CV. Here is why each project exists and how I think about it.",
+		"projects.startingpoint.status": "First version working",
+		"projects.startingpoint.idea":
+			"Planning a trip means collecting information from many places and turning it into an itinerary by hand. I want one app for all of it, and later a full plan from a single prompt.",
+		"projects.startingpoint.label": "A decision I'd make again.",
+		"projects.startingpoint.thinking":
+			"I kept it as one application with clear modules instead of microservices. I compared both approaches in my master's thesis, and a project this size doesn't need the extra infrastructure.",
+		"projects.mealnation.status":
+			"Early build: sign-in works, weekly calendar next",
+		"projects.mealnation.idea":
+			"Cook once, eat several times. MealNation is an iPhone app that will plan the week around when you cook and when you eat.",
+		"projects.mealnation.label": "A change of plan.",
+		"projects.mealnation.thinking":
+			"At first, tracking the pantry was the core. Then I turned it around: a weekly plan is useful from day one, while a stock list without a plan is the part people give up on.",
+		"projects.truckmotion.status": "Team project, in progress",
+		"projects.truckmotion.idea":
+			"A platform to schedule and manage logistics in one place, built together with a team.",
+		"projects.truckmotion.label": "My part.",
+		"projects.truckmotion.thinking":
+			"I'm setting up how we work with AI coding agents: written rules, guardrails and one check that changes have to pass, so the team can trust what gets merged.",
 		"projects.github": "View on GitHub",
 
 		"availability.title": "Where I can work",
@@ -281,16 +292,28 @@ const TRANSLATIONS = {
 			"Derzeit verbessere ich mein Deutsch und halte nach neuen Technologien, Projekten und Chancen Ausschau.",
 
 		"projects.title": "Projekte",
-		"projects.intro": "Hier finden Sie meine persönlichen Projekte.",
-		"projects.startingpoint.problemLabel": "Problem.",
-		"projects.startingpoint.problem":
-			"Das Planen von Reisen bedeutet oft, Informationen aus mehreren Quellen zu sammeln, Reiseziele zu vergleichen, Sehenswürdigkeiten zu sortieren und alles manuell zu einem Reiseplan zusammenzufügen. Ich wollte eine einzige Anwendung bauen, die diesen Prozess vereinfacht und Reisedaten sowie Planungswerkzeuge an einem Ort bündelt. Langfristig geht es darum, KI-gestützte Planung zu erkunden, einschließlich personalisierter Empfehlungen und automatisierter Reiseplanerstellung.",
-		"projects.startingpoint.decisionsLabel": "Entscheidungen.",
-		"projects.startingpoint.decisions":
-			"Ich habe mich für eine modulare monolithische Architektur entschieden, statt mit Microservices zu beginnen. Sie bietet eine klare Trennung der Verantwortlichkeiten und Raum für künftiges Wachstum, ohne unnötige Infrastruktur und operative Komplexität einzuführen. Für das Frontend habe ich React und TypeScript gewählt, für das Backend C#/.NET mit einer REST-API auf PostgreSQL-Basis. Außerdem habe ich eine OAuth-2.0-Authentifizierung und GitHub Actions für automatisierte CI/CD-Workflows implementiert; künftig soll Docker zur Containerisierung dazukommen.",
-		"projects.startingpoint.resultLabel": "Ergebnis.",
-		"projects.startingpoint.result":
-			"Eine Full-Stack-Anwendung von Grund auf entwickelt – von Frontend- und Backend-Architektur über Datenbankintegration und Authentifizierung bis zu den Entwicklungs-Workflows. Das Projekt erlaubt mir, Prinzipien der Softwareentwicklung außerhalb eines Unternehmensumfelds anzuwenden und Technologien sowie Architekturentscheidungen jenseits meiner beruflichen Erfahrung zu erkunden.",
+		"projects.intro":
+			"Die technischen Details stehen in meinem Lebenslauf. Hier geht es darum, warum es die Projekte gibt und wie ich sie angehe.",
+		"projects.startingpoint.status": "Erste Version funktioniert",
+		"projects.startingpoint.idea":
+			"Wer eine Reise plant, sammelt Informationen an vielen Stellen und baut daraus von Hand einen Reiseplan. Ich möchte dafür eine einzige App, und später einen fertigen Plan aus einem einzigen Prompt.",
+		"projects.startingpoint.label":
+			"Eine Entscheidung, die ich wieder treffen würde.",
+		"projects.startingpoint.thinking":
+			"Eine Anwendung mit klaren Modulen statt Microservices. Beide Ansätze habe ich in meiner Masterarbeit verglichen, und ein Projekt dieser Größe braucht die zusätzliche Infrastruktur nicht.",
+		"projects.mealnation.status":
+			"Frühe Phase: Anmeldung funktioniert, Wochenkalender folgt",
+		"projects.mealnation.idea":
+			"Einmal kochen, mehrmals essen. MealNation ist eine iPhone-App, die die Woche danach planen soll, wann man kocht und wann man isst.",
+		"projects.mealnation.label": "Ein neuer Plan.",
+		"projects.mealnation.thinking":
+			"Anfangs stand die Vorratsverwaltung im Mittelpunkt. Dann habe ich es umgedreht: Ein Wochenplan hilft vom ersten Tag an, während man eine Vorratsliste ohne Plan schnell wieder aufgibt.",
+		"projects.truckmotion.status": "Teamprojekt, in Arbeit",
+		"projects.truckmotion.idea":
+			"Eine Plattform, um Logistik an einem Ort zu planen und zu verwalten, gemeinsam im Team entwickelt.",
+		"projects.truckmotion.label": "Mein Beitrag.",
+		"projects.truckmotion.thinking":
+			"Ich richte ein, wie wir mit KI-Coding-Agenten arbeiten: schriftliche Regeln, Leitplanken und eine Prüfung, die Änderungen bestehen müssen. So kann sich das Team auf das verlassen, was in den Code kommt.",
 		"projects.github": "Auf GitHub ansehen",
 
 		"availability.title": "Wo ich arbeiten kann",
@@ -421,13 +444,27 @@ const TRANSLATIONS = {
 		"path.s8.p1": "A mudar para Hamburgo, Alemanha, e à procura da próxima oportunidade em Engenharia de Software.",
 		"path.s8.p2": "Atualmente a melhorar o meu alemão e a explorar novas tecnologias, projetos e oportunidades.",
 		"projects.title": "Projetos",
-		"projects.intro": "Aqui pode encontrar os meus projetos pessoais.",
-		"projects.startingpoint.problemLabel": "Problema.",
-		"projects.startingpoint.problem": "Planear viagens envolve reunir informação de várias fontes, comparar destinos, organizar pontos de interesse e montar manualmente um itinerário. Quis construir uma única aplicação que simplificasse este processo. O objetivo a longo prazo é explorar planeamento assistido por IA.",
-		"projects.startingpoint.decisionsLabel": "Decisões.",
-		"projects.startingpoint.decisions": "Escolhi uma arquitetura monolítica modular em vez de começar com microserviços. Selecionei React e TypeScript para o frontend e C#/.NET para o backend, com uma API REST sobre PostgreSQL.",
-		"projects.startingpoint.resultLabel": "Resultado.",
-		"projects.startingpoint.result": "Desenvolvi uma aplicação full-stack desde o início, cobrindo arquitetura frontend e backend, integração de base de dados, autenticação e workflows de desenvolvimento.",
+		"projects.intro":
+			"Os detalhes técnicos estão no meu CV. Aqui conto porque existe cada projeto e como penso sobre ele.",
+		"projects.startingpoint.status": "Primeira versão a funcionar",
+		"projects.startingpoint.idea":
+			"Planear uma viagem é recolher informação em muitos sítios e montar o itinerário à mão. Quero uma só aplicação para tudo isso e, mais tarde, um plano completo a partir de um único prompt.",
+		"projects.startingpoint.label": "Uma decisão que voltaria a tomar.",
+		"projects.startingpoint.thinking":
+			"Mantive uma só aplicação com módulos bem definidos, em vez de microserviços. Comparei as duas abordagens na minha tese de mestrado, e um projeto deste tamanho não precisa da infraestrutura extra.",
+		"projects.mealnation.status":
+			"Fase inicial: o login funciona, segue-se o calendário semanal",
+		"projects.mealnation.idea":
+			"Cozinhar uma vez, comer várias. A MealNation é uma aplicação para iPhone que vai planear a semana em função de quando se cozinha e quando se come.",
+		"projects.mealnation.label": "Uma mudança de planos.",
+		"projects.mealnation.thinking":
+			"No início, o centro era o controlo da despensa. Depois inverti a ideia: um plano semanal é útil desde o primeiro dia, enquanto uma lista de stock sem plano é a parte que as pessoas abandonam.",
+		"projects.truckmotion.status": "Projeto de equipa, em curso",
+		"projects.truckmotion.idea":
+			"Uma plataforma para agendar e gerir a logística num só sítio, construída em equipa.",
+		"projects.truckmotion.label": "A minha parte.",
+		"projects.truckmotion.thinking":
+			"Estou a definir como trabalhamos com agentes de IA para programação: regras escritas, limites claros e uma verificação que as alterações têm de passar, para a equipa poder confiar no que entra no código.",
 		"projects.github": "Ver no GitHub",
 		"availability.title": "Onde posso trabalhar",
 		"availability.intro": "Estou à procura de uma posição como engenheiro de software, idealmente em Hamburgo, Alemanha. Também estou aberto a trabalho remoto. Estou disponível a partir de Maio de 2027.",
